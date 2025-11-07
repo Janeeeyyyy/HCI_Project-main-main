@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Help & Documentation - {{ app_name }}{% endblock %}
+
+{% block page_title %}
+<h2>❓ Help & Documentation</h2>
+<p class="view-description">Learn how to use the Task Management System</p>
+{% endblock %}
+
+{% block content %}
+<div class="help-container">
+    <!-- Getting Started Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>🚀 Getting Started</h3>
+            <p>Welcome to the Django Task Management System! This application helps you organize and manage your tasks efficiently.</p>
+            
+            <h4>Quick Start Guide:</h4>
+            <ol class="help-steps">
+                <li><strong>View Tasks:</strong> Navigate to the main page to see all your tasks</li>
+                <li><strong>Add Tasks:</strong> Use the form at the top of the page to create new tasks</li>
+                <li><strong>Manage Tasks:</strong> Use the action buttons to complete, edit, or delete tasks</li>
+                <li><strong>Track Progress:</strong> Check the statistics dashboard to see your completion rate</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>📖 How to Use the System</h3>
+            
+            <div class="feature-item">
+                <h4>➕ Adding a New Task</h4>
+                <ol>
+                    <li>Locate the "Add New Task" form at the top of the task list page</li>
+                    <li>Enter your task title (minimum 3 characters required)</li>
+                    <li>Click the "Add Task" button</li>
+                    <li>Your new task will appear in the task list below</li>
+                </ol>
+                <p class="help-note">💡 <strong>Note:</strong> Duplicate task titles are not allowed. Each task must have a unique name.</p>
+            </div>
+
+            <div class="feature-item">
+                <h4>✅ Marking Tasks as Complete</h4>
+                <ol>
+                    <li>Find the task you want to mark as complete</li>
+                    <li>Click the "Mark Complete" button</li>
+                    <li>The task status will change to "Completed" ✅</li>
+                    <li>The task will be visually distinguished with a green color</li>
+                </ol>
+                <p class="help-note">💡 <strong>Tip:</strong> You can toggle tasks back to "Pending" if needed.</p>
+            </div>
+
+            <div class="feature-item">
+                <h4>✏️ Editing Tasks</h4>
+                <ol>
+                    <li>Click the "Edit" button on the task you want to modify</li>
+                    <li>Update the task title in the pre-filled form</li>
+                    <li>Click "Save" to apply changes</li>
+                    <li>You'll be redirected back to the task list</li>
+                </ol>
+            </div>
+
+            <div class="feature-item">
+                <h4>🗑️ Deleting Tasks</h4>
+                <ol>
+                    <li>Click the "Delete" button on the task you want to remove</li>
+                    <li>Confirm the deletion in the popup dialog</li>
+                    <li>The task will be permanently removed from the list</li>
+                </ol>
+                <p class="help-warning">⚠️ <strong>Warning:</strong> Deleted tasks cannot be recovered. Make sure you really want to delete before confirming.</p>
+            </div>
+
+            <div class="feature-item">
+                <h4>📊 Viewing Statistics</h4>
+                <ol>
+                    <li>Navigate to the "Statistics Dashboard" from the menu</li>
+                    <li>View your task completion rate and statistics</li>
+                    <li>See recent tasks and activity trends</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Process Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>🔄 System Process Overview</h3>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Task Creation</h4>
+                        <p>Tasks are created through the web form and stored in the database. Each task has a title, completion status, and creation timestamp.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Task Management</h4>
+                        <p>You can modify tasks by toggling completion status, editing titles, or deleting tasks. All changes are saved immediately to the database.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Statistics Tracking</h4>
+                        <p>The system automatically calculates and displays statistics including total tasks, completed tasks, pending tasks, and completion rate.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Real-time Updates</h4>
+                        <p>All changes are reflected immediately across all views. Statistics update automatically when you add, complete, or delete tasks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Guide Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>🧭 Navigation Guide</h3>
+            
+            <div class="nav-guide">
+                <div class="nav-item">
+                    <h4>Function-Based View</h4>
+                    <p>View tasks using Django's function-based views. This demonstrates manual context creation and form handling.</p>
+                    <a href="{% url 'tasks:task_list' %}" class="btn btn-primary btn-sm">Go to Function-Based View</a>
+                </div>
+
+                <div class="nav-item">
+                    <h4>Class-Based View</h4>
+                    <p>View tasks using Django's class-based views (ListView). This demonstrates Django's generic views and automatic context handling.</p>
+                    <a href="{% url 'tasks:task_list_cbv' %}" class="btn btn-primary btn-sm">Go to Class-Based View</a>
+                </div>
+
+                <div class="nav-item">
+                    <h4>Statistics Dashboard</h4>
+                    <p>View detailed statistics about your tasks including completion rates and recent activity.</p>
+                    <a href="{% url 'tasks:stats_page' %}" class="btn btn-primary btn-sm">Go to Statistics</a>
+                </div>
+
+                <div class="nav-item">
+                    <h4>API Endpoint</h4>
+                    <p>Access task statistics as JSON data through the REST API endpoint.</p>
+                    <a href="{% url 'tasks:task_stats_api' %}" class="btn btn-primary btn-sm">View API</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>✨ Key Features</h3>
+            
+            <ul class="features-list">
+                <li>
+                    <strong>✅ Task Management:</strong> Create, read, update, and delete tasks (Full CRUD operations)
+                </li>
+                <li>
+                    <strong>📊 Real-time Statistics:</strong> Track your progress with live statistics and completion rates
+                </li>
+                <li>
+                    <strong>🎨 Modern UI:</strong> Beautiful dark theme with responsive design for all devices
+                </li>
+                <li>
+                    <strong>⚡ Fast & Reliable:</strong> Built with Django for optimal performance and security
+                </li>
+                <li>
+                    <strong>🔒 Secure:</strong> CSRF protection and form validation for safe operations
+                </li>
+                <li>
+                    <strong>📱 Responsive:</strong> Works seamlessly on desktop, tablet, and mobile devices
+                </li>
+                <li>
+                    <strong>🔄 Real-time Updates:</strong> All changes are reflected immediately across all views
+                </li>
+                <li>
+                    <strong>💬 User Feedback:</strong> Success and error messages for all actions
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Tips & Tricks Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>💡 Tips & Best Practices</h3>
+            
+            <div class="tips-list">
+                <div class="tip-item">
+                    <h4>📝 Task Naming</h4>
+                    <p>Use clear, descriptive task names to easily identify what needs to be done. Keep titles concise but informative.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>✅ Regular Updates</h4>
+                    <p>Mark tasks as complete as you finish them to keep your task list up-to-date and track your progress accurately.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>🗑️ Clean Up</h4>
+                    <p>Delete completed tasks that are no longer needed to keep your task list organized and manageable.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>📊 Monitor Progress</h4>
+                    <p>Check the statistics dashboard regularly to see your completion rate and stay motivated to finish pending tasks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="help-section">
+        <div class="help-card">
+            <h3>❓ Frequently Asked Questions</h3>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h4>Q: Can I recover a deleted task?</h4>
+                    <p>A: No, deleted tasks are permanently removed from the database. Make sure you want to delete before confirming.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Is there a limit to the number of tasks I can create?</h4>
+                    <p>A: No, you can create as many tasks as you need. The system is designed to handle large numbers of tasks efficiently.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Can I edit a task's completion status directly?</h4>
+                    <p>A: Yes, you can toggle a task's completion status using the "Mark Complete" or "Mark Pending" buttons on each task.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: What's the difference between Function-Based and Class-Based views?</h4>
+                    <p>A: Both views show the same data, but they demonstrate different Django approaches. Function-based views offer more control, while class-based views provide reusable code patterns.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: How often are statistics updated?</h4>
+                    <p>A: Statistics are calculated in real-time and update immediately whenever you add, complete, or delete a task.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Home -->
+    <div class="help-actions">
+        <a href="{% url 'tasks:task_list' %}" class="btn btn-primary">← Back to Task List</a>
+        <a href="{% url 'tasks:stats_page' %}" class="btn btn-secondary">View Statistics →</a>
+    </div>
+</div>
+{% endblock %}
+

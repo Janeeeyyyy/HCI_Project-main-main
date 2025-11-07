@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# One-command runner for Django MVT Demo
+# This script automatically sets up and runs the Django project
+
+echo "🚀 Starting Django MVT Demo..."
+
+# Navigate to the script directory
+cd "$(dirname "$0")"
+
+# Check if Python is installed
+if ! command -v python3 &> /dev/null; then
+    echo "❌ Python 3 is not installed. Please install Python 3.8 or higher."
+    exit 1
+fi
+
+# Check if requirements are installed (check if Django is importable)
+if ! python3 -c "import django" &> /dev/null; then
+    echo "📦 Installing requirements..."
+    pip3 install -r requirements.txt
+    if [ $? -ne 0 ]; then
+        echo "❌ Failed to install requirements"
+        exit 1
+    fi
+fi
+
+# Run migrations (idempotent - safe to run multiple times)
+echo "🗄️ Running database migrations..."
+python3 manage.py makemigrations
+python3 manage.py migrate
+
+# Create sample data only if database is empty
+echo "📝 Checking for sample data..."
+python3 manage.py shell << EOF
+from tasks.models import Task
+
+count = Task.objects.count()
+if count == 0:
+    # Create sample tasks
+    Task.objects.create(title="Learn Django MVT Architecture", completed=True)
+    Task.objects.create(title="Build a To-Do List App", completed=False)
+    Task.objects.create(title="Master Template Inheritance", completed=True)
+    Task.objects.create(title="Understand Context Processors", completed=False)
+    Task.objects.create(title="Create Custom Template Filters", completed=True)
+    Task.objects.create(title="Style with CSS and Static Files", completed=False)
+    Task.objects.create(title="Deploy to Production", completed=False)
+    Task.objects.create(title="Write Unit Tests", completed=False)
+    print("✅ Sample tasks created!")
+else:
+    print(f"✅ Database already has {count} task(s).")
+EOF
+
+echo ""
+echo "🎉 Starting development server..."
+echo "📋 Open your browser to: http://127.0.0.1:8000/"
+echo ""
+echo "Press Ctrl+C to stop the server"
+echo ""
+
+# Run the development server
+python3 manage.py runserver
+
